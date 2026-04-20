@@ -15,26 +15,26 @@ const Contact = () => {
                 Pojďme oživit vaše dřevo.
               </h2>
               <p className="text-primary-foreground/75 text-lg leading-relaxed mb-10 max-w-md">
-                Ozvěte se nám pro nezávaznou kalkulaci. Rádi se za vámi přijedeme podívat a doporučíme nejlepší řešení.
+                Působíme především ve Zlíně a Zlínském kraji. Ozvěte se nám pro nezávaznou kalkulaci — rádi se za vámi přijedeme podívat a doporučíme nejlepší řešení.
               </p>
 
               <div className="space-y-5">
-                <a href="tel:+420777123456" className="flex items-center gap-4 group">
+                <a href="tel:+420733437117" className="flex items-center gap-4 group">
                   <span className="h-12 w-12 rounded-xl bg-primary-foreground/10 flex items-center justify-center group-hover:bg-accent group-hover:text-accent-foreground transition-smooth">
                     <Phone size={18} />
                   </span>
                   <div>
                     <div className="text-xs text-primary-foreground/60 uppercase tracking-widest">Telefon</div>
-                    <div className="font-display text-lg font-semibold">+420 777 123 456</div>
+                    <div className="font-display text-lg font-semibold">+420 733 437 117</div>
                   </div>
                 </a>
-                <a href="mailto:info@drevomistr.cz" className="flex items-center gap-4 group">
+                <a href="mailto:petr.vyoral@email.cz" className="flex items-center gap-4 group">
                   <span className="h-12 w-12 rounded-xl bg-primary-foreground/10 flex items-center justify-center group-hover:bg-accent group-hover:text-accent-foreground transition-smooth">
                     <Mail size={18} />
                   </span>
                   <div>
                     <div className="text-xs text-primary-foreground/60 uppercase tracking-widest">Email</div>
-                    <div className="font-display text-lg font-semibold">info@drevomistr.cz</div>
+                    <div className="font-display text-lg font-semibold">petr.vyoral@email.cz</div>
                   </div>
                 </a>
                 <div className="flex items-center gap-4">
@@ -43,7 +43,7 @@ const Contact = () => {
                   </span>
                   <div>
                     <div className="text-xs text-primary-foreground/60 uppercase tracking-widest">Působnost</div>
-                    <div className="font-display text-lg font-semibold">Středočeský kraj a Praha</div>
+                    <div className="font-display text-lg font-semibold">Zlín a Zlínský kraj</div>
                   </div>
                 </div>
               </div>
@@ -52,7 +52,7 @@ const Contact = () => {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                window.location.href = "mailto:info@drevomistr.cz";
+                window.location.href = "mailto:petr.vyoral@email.cz";
               }}
               className="bg-primary-foreground/5 backdrop-blur-sm rounded-2xl p-8 border border-primary-foreground/10 space-y-5"
             >
