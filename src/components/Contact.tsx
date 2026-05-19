@@ -1,7 +1,12 @@
 import { Mail, MapPin, Phone, Loader2, CheckCircle } from "lucide-react";
 import { useForm } from "@formspree/react";
 
+// Návod: jdi na https://formspree.io, vytvoř formulář a vlož jeho ID místo "YOUR_FORM_ID"
+const FORMSPREE_FORM_ID = "YOUR_FORM_ID";
+
 const Contact = () => {
+  const [state, handleSubmit] = useForm(FORMSPREE_FORM_ID);
+
   return (
     <section id="kontakt" className="py-24 md:py-32 bg-gradient-section">
       <div className="container">
@@ -50,46 +55,72 @@ const Contact = () => {
               </div>
             </div>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                window.location.href = "mailto:petr.vyoral@email.cz";
-              }}
-              className="bg-primary-foreground/5 backdrop-blur-sm rounded-2xl p-8 border border-primary-foreground/10 space-y-5"
-            >
-              <div>
-                <label className="text-xs uppercase tracking-widest text-primary-foreground/70 mb-2 block">Jméno</label>
-                <input
-                  required
-                  type="text"
-                  className="w-full bg-transparent border-b border-primary-foreground/30 focus:border-accent outline-none py-3 text-primary-foreground placeholder:text-primary-foreground/40 transition-smooth"
-                  placeholder="Vaše jméno"
-                />
+            {state.succeeded ? (
+              <div className="bg-primary-foreground/5 backdrop-blur-sm rounded-2xl p-8 border border-primary-foreground/10 flex flex-col items-center justify-center text-center gap-4 min-h-[360px]">
+                <CheckCircle size={48} className="text-accent" />
+                <h3 className="font-display text-2xl font-bold">Děkujeme za poptávku!</h3>
+                <p className="text-primary-foreground/75">
+                  Ozveme se vám co nejdříve na uvedený kontakt.
+                </p>
               </div>
-              <div>
-                <label className="text-xs uppercase tracking-widest text-primary-foreground/70 mb-2 block">Telefon nebo e-mail</label>
-                <input
-                  required
-                  type="text"
-                  className="w-full bg-transparent border-b border-primary-foreground/30 focus:border-accent outline-none py-3 text-primary-foreground placeholder:text-primary-foreground/40 transition-smooth"
-                  placeholder="Jak vás máme kontaktovat?"
-                />
-              </div>
-              <div>
-                <label className="text-xs uppercase tracking-widest text-primary-foreground/70 mb-2 block">Zpráva</label>
-                <textarea
-                  rows={3}
-                  className="w-full bg-transparent border-b border-primary-foreground/30 focus:border-accent outline-none py-3 text-primary-foreground placeholder:text-primary-foreground/40 transition-smooth resize-none"
-                  placeholder="Co potřebujete natřít?"
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full mt-4 px-7 py-4 rounded-full bg-gradient-gold text-accent-foreground font-semibold shadow-gold hover:scale-[1.01] transition-smooth"
+            ) : (
+              <form
+                onSubmit={handleSubmit}
+                className="bg-primary-foreground/5 backdrop-blur-sm rounded-2xl p-8 border border-primary-foreground/10 space-y-5"
               >
-                Odeslat poptávku
-              </button>
-            </form>
+                <input type="hidden" name="_subject" value="Nová poptávka — DřevoMistr" />
+                <input type="hidden" name="_template" value="table" />
+                <div>
+                  <label className="text-xs uppercase tracking-widest text-primary-foreground/70 mb-2 block">Jméno</label>
+                  <input
+                    required
+                    name="name"
+                    type="text"
+                    className="w-full bg-transparent border-b border-primary-foreground/30 focus:border-accent outline-none py-3 text-primary-foreground placeholder:text-primary-foreground/40 transition-smooth"
+                    placeholder="Vaše jméno"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs uppercase tracking-widest text-primary-foreground/70 mb-2 block">Telefon nebo e-mail</label>
+                  <input
+                    required
+                    name="contact"
+                    type="text"
+                    className="w-full bg-transparent border-b border-primary-foreground/30 focus:border-accent outline-none py-3 text-primary-foreground placeholder:text-primary-foreground/40 transition-smooth"
+                    placeholder="Jak vás máme kontaktovat?"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs uppercase tracking-widest text-primary-foreground/70 mb-2 block">Zpráva</label>
+                  <textarea
+                    required
+                    name="message"
+                    rows={3}
+                    className="w-full bg-transparent border-b border-primary-foreground/30 focus:border-accent outline-none py-3 text-primary-foreground placeholder:text-primary-foreground/40 transition-smooth resize-none"
+                    placeholder="Co potřebujete natřít?"
+                  />
+                </div>
+                {state.errors?.length > 0 && (
+                  <div className="text-sm text-destructive">
+                    {state.errors.map((err) => err.message).join(", ")}
+                  </div>
+                )}
+                <button
+                  type="submit"
+                  disabled={state.submitting}
+                  className="w-full mt-4 px-7 py-4 rounded-full bg-gradient-gold text-accent-foreground font-semibold shadow-gold hover:scale-[1.01] transition-smooth disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                >
+                  {state.submitting ? (
+                    <>
+                      <Loader2 size={18} className="animate-spin" />
+                      Odesílání...
+                    </>
+                  ) : (
+                    "Odeslat poptávku"
+                  )}
+                </button>
+              </form>
+            )}
           </div>
         </div>
 
