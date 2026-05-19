@@ -100,9 +100,9 @@ const Contact = () => {
                     placeholder="Co potřebujete natřít?"
                   />
                 </div>
-                {state.errors?.length > 0 && (
+                {state.errors && (
                   <div className="text-sm text-destructive">
-                    {state.errors.map((err) => err.message).join(", ")}
+                    Odeslání se nezdařilo. Zkontrolujte údaje a zkuste to znovu.
                   </div>
                 )}
                 <button
