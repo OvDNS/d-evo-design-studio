@@ -1,4 +1,5 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, Loader2, CheckCircle } from "lucide-react";
+import { useForm } from "@formspree/react";
 
 const Contact = () => {
   return (
