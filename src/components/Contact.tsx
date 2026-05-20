@@ -100,7 +100,7 @@ const Contact = () => {
                     placeholder="Co potřebujete natřít?"
                   />
                 </div>
-                {state.errors && (
+                {state.errors && typeof state.errors.getFormErrors === "function" && state.errors.getFormErrors().length > 0 && (
                   <div className="text-sm text-destructive">
                     Odeslání se nezdařilo. Zkontrolujte údaje a zkuste to znovu.
                   </div>
