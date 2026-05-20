@@ -2,7 +2,7 @@ import { Mail, MapPin, Phone, Loader2, CheckCircle } from "lucide-react";
 import { useForm } from "@formspree/react";
 
 // Návod: jdi na https://formspree.io, vytvoř formulář a vlož jeho ID místo "YOUR_FORM_ID"
-const FORMSPREE_FORM_ID = "YOUR_FORM_ID";
+const FORMSPREE_FORM_ID = "xaqkqzyv";
 
 const Contact = () => {
   const [state, handleSubmit] = useForm(FORMSPREE_FORM_ID);
